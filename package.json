@@ -1,0 +1,24 @@
+{
+  "name": "codex-mentor-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:watch": "pnpm --filter codex-mentor build --watch",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "scan:corpus": "pnpm --filter @codex-mentor/codex-raw-types scan:corpus",
+    "scan:raw-log": "pnpm exec codex-mentor-sync run",
+    "cli": "pnpm exec codex-mentor",
+    "link:global": "npm --prefix packages/cli link",
+    "unlink:global": "npm unlink -g codex-mentor"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "codex-mentor": "workspace:*",
+    "tsup": "^8.5.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}

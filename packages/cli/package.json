@@ -1,0 +1,43 @@
+{
+  "name": "codex-mentor",
+  "version": "0.1.0",
+  "description": "Read-only CLI for inspecting local Codex project, session, turn, and event history.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "bin": {
+    "codex-mentor": "./dist/codex-mentor.js",
+    "codex-mentor-sync": "./dist/codex-mentor-sync.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "build:watch": "tsup --config tsup.config.ts --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build && vitest run",
+    "codex-mentor": "tsx src/cli/codex-mentor.ts",
+    "codex-mentor-sync": "tsx src/cli/codex-mentor-sync.ts",
+    "link:global": "npm link",
+    "unlink:global": "npm unlink -g codex-mentor"
+  },
+  "devDependencies": {
+    "@codex-mentor/codex-scan-raw-log": "workspace:*",
+    "@codex-mentor/sqlite-store": "workspace:*",
+    "tsx": "^4.0.0"
+  }
+}

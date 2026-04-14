@@ -1,0 +1,9 @@
+.history/
+.pnpm-store/
+node_modules/
+artifacts/
+dist/
+fixtures/
+docs/
+packages/*/test/
+packages/*/vitest.config.ts
